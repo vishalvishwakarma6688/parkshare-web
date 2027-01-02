@@ -1,8 +1,12 @@
+const LIVE_API_URL = 'https://parkshare-backend-emd8.onrender.com/api/v1';
+const DEV_API_URL = 'http://localhost:5000/api/v1';
+
 export const APP_CONFIG = {
   NAME: 'ParkShare',
   TAGLINE: 'Verified Residential Parking Marketplace',
-  API_BASE_URL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api/v1',
-  ADMIN_CONSOLE_URL: 'http://localhost:5173',
+  API_BASE_URL:
+    import.meta.env.VITE_API_URL || (import.meta.env.PROD ? LIVE_API_URL : DEV_API_URL),
+  ADMIN_CONSOLE_URL: import.meta.env.PROD ? 'https://admin.parkshare.in' : 'http://localhost:5173',
   REQUEST_TIMEOUT_MS: 12000,
   DEFAULT_COMMISSION_PERCENT: 12,
   DEFAULT_CITY_PRESETS: [

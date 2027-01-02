@@ -413,6 +413,39 @@ export function HomePage() {
       {/* Testimonials */}
       <section className="section-tight" style={{ paddingTop: 0 }}>
         <div className="container">
+          <Reveal>
+            <div
+              className="card card-pad"
+              style={{
+                marginBottom: 40,
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+                gap: 18,
+              }}>
+              <div>
+                <span className="badge badge-success">Promo Coupons</span>
+                <h3 style={{ margin: '10px 0 4px', fontSize: 16, fontWeight: 700 }}>Save on every stay</h3>
+                <p style={{ margin: 0, fontSize: 13, color: 'var(--ps-ink-secondary)', lineHeight: 1.55 }}>
+                  Apply welcome or seasonal promo codes right before booking — with instant savings shown upfront.
+                </p>
+              </div>
+              <div>
+                <span className="badge badge-warning">ParkCoins</span>
+                <h3 style={{ margin: '10px 0 4px', fontSize: 16, fontWeight: 700 }}>Earn points every time</h3>
+                <p style={{ margin: 0, fontSize: 13, color: 'var(--ps-ink-secondary)', lineHeight: 1.55 }}>
+                  Collect ParkCoins on completed bookings and reviews, then redeem them toward future stays.
+                </p>
+              </div>
+              <div>
+                <span className="badge badge-info">Refer &amp; Earn</span>
+                <h3 style={{ margin: '10px 0 4px', fontSize: 16, fontWeight: 700 }}>Invite friends &amp; hosts</h3>
+                <p style={{ margin: 0, fontSize: 13, color: 'var(--ps-ink-secondary)', lineHeight: 1.55 }}>
+                  Share your referral code from the app and earn wallet rewards when friends park or host.
+                </p>
+              </div>
+            </div>
+          </Reveal>
+
           <SectionHeader
             eyebrow="Community Voices"
             title="Built for everyday commuters & homeowners"
