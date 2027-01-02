@@ -14,4 +14,7 @@ export const QUERY_KEYS = {
     FAQ: ['public', 'content', 'faq'] as const,
     POLICIES: ['public', 'content', 'policies'] as const,
   },
+  COUPONS: {
+    ACTIVE: ['public', 'coupons', 'active'] as const,
+  },
 } as const;

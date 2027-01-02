@@ -18,4 +18,7 @@ export const API_ENDPOINTS = {
     FAQ: '/content/faq',
     POLICIES: '/content/policies',
   },
+  COUPONS: {
+    ACTIVE: '/coupons/active',
+  },
 } as const;

@@ -219,4 +219,56 @@ export const SITE_COPY = {
     },
   ],
   CONTACT_TOPICS: ['General Question', 'List My Spot', 'Housing Society (RWA)', 'Office / Team Parking'] as const,
+  SAFETY_PILLARS: [
+    {
+      id: 'kyc',
+      title: 'ID-Verified Community',
+      desc: 'Every host and driver completes identity verification before sharing or booking inside residential premises.',
+    },
+    {
+      id: 'gated',
+      title: 'Gated & Shaded Bays',
+      desc: 'Park inside approved apartment societies with clear guard check-in passes and optional CCTV coverage.',
+    },
+    {
+      id: 'payments',
+      title: 'Protected Payments',
+      desc: 'Your booking amount stays safely held until check-out is confirmed — zero guesswork or cash hassles.',
+    },
+    {
+      id: 'support',
+      title: 'Rapid Support & Protection',
+      desc: 'One-tap in-app help, transparent dispute resolution, and host protection if anything unexpected happens.',
+    },
+  ],
+  NEIGHBORHOODS: [
+    {
+      name: 'Mohali',
+      area: 'Sector 70 & IT Corridor',
+      status: 'LIVE' as const,
+      query: 'Mohali',
+      tag: 'Covered & EV-ready bays',
+    },
+    {
+      name: 'Bhusawal',
+      area: 'Office & Station Hub',
+      status: 'LIVE' as const,
+      query: 'Bhusawal',
+      tag: 'Daily & monthly spots',
+    },
+    {
+      name: 'Noida',
+      area: 'Sector 62 & Electronic City',
+      status: 'SOON' as const,
+      query: '',
+      tag: 'Society onboarding open',
+    },
+    {
+      name: 'Gurugram',
+      area: 'DLF Cyber City & Golf Course',
+      status: 'SOON' as const,
+      query: '',
+      tag: 'Early host waitlist',
+    },
+  ],
 } as const;

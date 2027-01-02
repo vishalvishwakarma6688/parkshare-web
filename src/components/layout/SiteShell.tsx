@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Footer } from './Footer';
 import { Navbar } from './Navbar';
+import { PromoBanner } from './PromoBanner';
 
 export function SiteShell() {
   const { pathname } = useLocation();
@@ -12,6 +13,7 @@ export function SiteShell() {
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <PromoBanner />
       <Navbar />
       <main style={{ flex: 1 }}>
         <Outlet />

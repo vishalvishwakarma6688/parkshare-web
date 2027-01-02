@@ -5,6 +5,7 @@ import type {
   HealthStatus,
   PaginatedResponse,
   PublicConfigMap,
+  PublicCoupon,
   PublicSociety,
   PublicSpot,
   SpotType,
@@ -67,6 +68,11 @@ export const publicApi = {
 
   getPolicies: async () => {
     const res = await apiClient.get<ApiResponse<Record<string, unknown>>>(API_ENDPOINTS.CONTENT.POLICIES);
+    return res.data;
+  },
+
+  getActiveCoupons: async () => {
+    const res = await apiClient.get<ApiResponse<PublicCoupon[]>>(API_ENDPOINTS.COUPONS.ACTIVE);
     return res.data;
   },
 };

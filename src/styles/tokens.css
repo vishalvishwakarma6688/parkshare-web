@@ -402,6 +402,587 @@ select {
   border-color: var(--ps-rail-border);
 }
 
+/* Interactive Hero Search Widget */
+.hero-search-card {
+  margin-top: 26px;
+  padding: 12px;
+  border-radius: var(--ps-radius-xl);
+  background: var(--ps-surface);
+  border: 1px solid var(--ps-border-strong);
+  box-shadow: 0 14px 36px rgba(17, 21, 20, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hero-search-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.hero-search-icon {
+  position: absolute;
+  left: 13px;
+  pointer-events: none;
+}
+
+.hero-search-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px 0 40px;
+  border-radius: var(--ps-radius-md);
+  border: 1px solid var(--ps-border);
+  background: var(--ps-surface-subtle);
+  color: var(--ps-ink);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+}
+
+.hero-search-input:focus {
+  background: var(--ps-surface);
+  border-color: var(--ps-brand);
+  box-shadow: 0 0 0 3px rgba(20, 83, 45, 0.12);
+}
+
+.hero-search-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 8px;
+}
+
+.hero-search-select {
+  height: 40px;
+  font-size: 13px;
+}
+
+.hero-search-btn {
+  height: 40px;
+  padding: 0 18px;
+}
+
+.hero-quick-chips {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hero-quick-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ps-ink-muted);
+}
+
+.hero-quick-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ps-ink-secondary);
+  background: var(--ps-surface);
+  border: 1px solid var(--ps-border);
+  transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+}
+
+.hero-quick-chip:hover {
+  border-color: var(--ps-brand-border);
+  color: var(--ps-brand);
+  background: var(--ps-brand-soft);
+}
+
+.hero-host-link {
+  margin-left: auto;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ps-success);
+}
+
+.hero-host-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .hero-search-row {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-search-btn {
+    width: 100%;
+  }
+
+  .hero-host-link {
+    margin-left: 0;
+    width: 100%;
+    margin-top: 2px;
+  }
+}
+
+/* Interactive Explore Map View (Leaflet + OpenStreetMap) */
+.spot-map-layout {
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.spot-map-list {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  max-height: 540px;
+}
+
+.spot-map-list-header {
+  padding: 12px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--ps-border);
+  background: var(--ps-surface-subtle);
+}
+
+.spot-map-list-scroll {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.spot-map-item {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid var(--ps-border);
+  background: transparent;
+  padding: 12px 14px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+
+.spot-map-item:last-child {
+  border-bottom: none;
+}
+
+.spot-map-item:hover {
+  background: var(--ps-surface-subtle);
+}
+
+.spot-map-item.active {
+  background: var(--ps-brand-soft);
+  box-shadow: inset 3px 0 0 var(--ps-brand);
+}
+
+.spot-map-item-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ps-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spot-map-item-sub {
+  font-size: 11.5px;
+  color: var(--ps-ink-muted);
+  margin-top: 2px;
+}
+
+.spot-map-item-price {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ps-success);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.spot-map-canvas-wrap {
+  position: relative;
+  overflow: hidden;
+  min-height: 540px;
+  display: flex;
+  flex-direction: column;
+}
+
+.spot-map-canvas {
+  width: 100%;
+  height: 540px;
+  z-index: 1;
+}
+
+[data-theme='dark'] .spot-map-canvas .leaflet-tile-pane {
+  filter: invert(0.92) hue-rotate(180deg) saturate(0.75) brightness(0.9);
+}
+
+.ps-map-pin-wrap {
+  background: transparent;
+  border: none;
+}
+
+.ps-map-pin {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1.5px solid #ffffff;
+  background: #14532d;
+  color: #ffffff;
+  font-family: var(--ps-font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(17, 21, 20, 0.28);
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+
+.ps-map-pin:hover,
+.ps-map-pin.active {
+  background: #15803d;
+  transform: scale(1.12);
+}
+
+.spot-map-preview {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 400;
+  background: var(--ps-surface);
+  border: 1px solid var(--ps-border-strong);
+  border-radius: var(--ps-radius-lg);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 14px 32px rgba(17, 21, 20, 0.2);
+}
+
+.spot-map-preview-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.spot-map-preview-placeholder {
+  background: var(--ps-surface-muted);
+  color: var(--ps-ink-muted);
+  display: grid;
+  place-items: center;
+}
+
+.spot-map-preview-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ps-ink);
+}
+
+.spot-map-preview-sub {
+  font-size: 12px;
+  color: var(--ps-ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 340px;
+}
+
+@media (max-width: 900px) {
+  .spot-map-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .spot-map-list {
+    max-height: 240px;
+    order: 2;
+  }
+
+  .spot-map-canvas-wrap,
+  .spot-map-canvas {
+    min-height: 400px;
+    height: 400px;
+    order: 1;
+  }
+
+  .spot-map-preview {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .spot-map-preview-sub {
+    max-width: 100%;
+  }
+}
+
+/* Verified Trust Strip & Neighborhood Coverage */
+.trust-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.trust-pillar {
+  background: var(--ps-surface);
+  border: 1px solid var(--ps-border);
+  border-radius: var(--ps-radius-lg);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.trust-pillar-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--ps-brand-soft);
+  color: var(--ps-success);
+  border: 1px solid var(--ps-brand-border);
+}
+
+.trust-pillar-title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ps-ink);
+}
+
+.trust-pillar-desc {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ps-ink-secondary);
+}
+
+.neighborhood-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.neighborhood-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 18px;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.neighborhood-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--ps-brand-border);
+  box-shadow: 0 10px 24px rgba(17, 21, 20, 0.08);
+}
+
+@media (max-width: 1024px) {
+  .trust-strip,
+  .neighborhood-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .trust-strip,
+  .neighborhood-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Live Promo Coupon Announcement Bar */
+.promo-banner {
+  background: var(--ps-brand);
+  color: #ffffff;
+  font-size: 12.5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.promo-banner-inner {
+  min-height: 38px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.promo-banner-text {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 1;
+  justify-content: center;
+}
+
+.promo-code-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px dashed rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+
+.promo-code-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.promo-copied-label {
+  font-family: var(--ps-font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  opacity: 0.92;
+}
+
+.promo-explore-link {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+
+.promo-close-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.8);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+}
+
+.promo-close-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Monthly Pass Savings Calculator */
+.savings-calc-card {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 28px;
+  padding: 30px;
+  align-items: center;
+}
+
+.savings-calc-left,
+.savings-calc-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.savings-slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.savings-slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--ps-ink-secondary);
+}
+
+.savings-slider-head strong {
+  color: var(--ps-ink);
+  font-size: 13.5px;
+}
+
+.savings-range {
+  width: 100%;
+  accent-color: var(--ps-brand);
+  cursor: pointer;
+}
+
+.savings-compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.savings-compare-box {
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--ps-surface-subtle);
+  border: 1px solid var(--ps-border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.savings-compare-box.highlight {
+  background: var(--ps-rail);
+  border-color: var(--ps-rail-border);
+  color: #ffffff;
+}
+
+.savings-compare-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ps-ink-muted);
+}
+
+.savings-compare-val {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--ps-ink);
+}
+
+.savings-compare-sub {
+  font-size: 11.5px;
+  color: var(--ps-ink-muted);
+}
+
+.savings-summary-box {
+  padding: 18px;
+  border-radius: 12px;
+  background: var(--ps-brand-soft);
+  border: 1px solid var(--ps-brand-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+  .savings-calc-card {
+    grid-template-columns: 1fr;
+    padding: 22px;
+  }
+}
+
+@media (max-width: 520px) {
+  .savings-compare-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Sections & Surfaces */
 .section {
   padding: 72px 0;

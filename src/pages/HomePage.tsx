@@ -1,10 +1,28 @@
-import { ArrowRight, Building2, Briefcase, ChevronDown, MessageSquare, QrCode, Quote, ReceiptText, ShieldAlert, ShieldCheck, Smartphone, Zap } from 'lucide-react';
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import {
+  ArrowRight,
+  Building2,
+  Briefcase,
+  ChevronDown,
+  Headphones,
+  Lock,
+  MapPin,
+  MessageSquare,
+  QrCode,
+  Quote,
+  ReceiptText,
+  Search,
+  ShieldAlert,
+  ShieldCheck,
+  Smartphone,
+  UserCheck,
+  Zap,
+} from 'lucide-react';
+import { useState, type FormEvent } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { Reveal, SectionHeader, SpotCard } from '@/components/ui';
-import { APP_CONFIG, ROUTES, SITE_COPY } from '@/constants';
+import { APP_CONFIG, ROUTES, SITE_COPY, SPOT_TYPE_FILTERS, VEHICLE_SIZE_FILTERS } from '@/constants';
 import { usePublicFaqs, usePublicSpots } from '@/hooks';
-import { formatINR } from '@/utils';
+import { formatINR, humanizeEnum } from '@/utils';
 
 const FEATURE_ICONS = {
   escrow: ShieldCheck,
@@ -15,12 +33,46 @@ const FEATURE_ICONS = {
   disputes: ShieldAlert,
 } as const;
 
+const SAFETY_ICONS = {
+  kyc: UserCheck,
+  gated: ShieldCheck,
+  payments: Lock,
+  support: Headphones,
+} as const;
+
 export function HomePage() {
+  const navigate = useNavigate();
   const [flowMode, setFlowMode] = useState<'SEEKER' | 'HOST'>('SEEKER');
   const [previewCity, setPreviewCity] = useState<(typeof APP_CONFIG.DEFAULT_CITY_PRESETS)[number]>(
     APP_CONFIG.DEFAULT_CITY_PRESETS[1]
   );
   const [openFaqId, setOpenFaqId] = useState<string | null>(null);
+
+  // Interactive Hero Search state
+  const [heroQuery, setHeroQuery] = useState('');
+  const [heroSpotType, setHeroSpotType] = useState('ALL');
+  const [heroVehicleSize, setHeroVehicleSize] = useState('ALL');
+
+  // Monthly Pass Savings Calculator state
+  const [workDays, setWorkDays] = useState(22);
+  const [dailyCommercialRate, setDailyCommercialRate] = useState(220);
+  const [parkshareMonthlyRate, setParkshareMonthlyRate] = useState(2800);
+
+  const commercialMonthly = workDays * dailyCommercialRate;
+  const monthlySavings = Math.max(0, commercialMonthly - parkshareMonthlyRate);
+  const savingsPercent =
+    commercialMonthly > 0 ? Math.round((monthlySavings / commercialMonthly) * 100) : 0;
+  const annualSavings = monthlySavings * 12;
+
+  const handleHeroSearch = (e: FormEvent) => {
+    e.preventDefault();
+    const params = new URLSearchParams();
+    if (heroQuery.trim()) params.set('q', heroQuery.trim());
+    if (heroSpotType !== 'ALL') params.set('type', heroSpotType);
+    if (heroVehicleSize !== 'ALL') params.set('vehicleSize', heroVehicleSize);
+    const qs = params.toString();
+    navigate(qs ? `${ROUTES.EXPLORE}?${qs}` : ROUTES.EXPLORE);
+  };
 
   const spotsQuery = usePublicSpots({
     lat: previewCity.lat,
@@ -44,12 +96,63 @@ export function HomePage() {
             <h1 className="hero-title">{SITE_COPY.HERO.TITLE}</h1>
             <p className="hero-sub">{SITE_COPY.HERO.SUBTITLE}</p>
 
-            <div className="hero-ctas">
-              <Link to={ROUTES.EXPLORE} className="btn btn-primary">
-                {SITE_COPY.HERO.PRIMARY_CTA} <ArrowRight size={16} />
-              </Link>
-              <Link to={ROUTES.HOSTS} className="btn btn-secondary">
-                {SITE_COPY.HERO.SECONDARY_CTA}
+            {/* Interactive 1-Click Hero Search Bar */}
+            <form onSubmit={handleHeroSearch} className="hero-search-card">
+              <div className="hero-search-input-wrap">
+                <Search size={16} color="var(--ps-ink-muted)" className="hero-search-icon" />
+                <input
+                  className="hero-search-input"
+                  value={heroQuery}
+                  onChange={(e) => setHeroQuery(e.target.value)}
+                  placeholder="Search city, society, office, or landmark..."
+                  aria-label="Search parking location"
+                />
+              </div>
+
+              <div className="hero-search-row">
+                <select
+                  className="select hero-search-select"
+                  value={heroVehicleSize}
+                  onChange={(e) => setHeroVehicleSize(e.target.value)}
+                  aria-label="Vehicle type">
+                  {VEHICLE_SIZE_FILTERS.map((v) => (
+                    <option key={v} value={v}>
+                      {v === 'ALL' ? 'Any Vehicle' : humanizeEnum(v)}
+                    </option>
+                  ))}
+                </select>
+
+                <select
+                  className="select hero-search-select"
+                  value={heroSpotType}
+                  onChange={(e) => setHeroSpotType(e.target.value)}
+                  aria-label="Parking type">
+                  {SPOT_TYPE_FILTERS.map((t) => (
+                    <option key={t} value={t}>
+                      {t === 'ALL' ? 'Any Spot Type' : humanizeEnum(t)}
+                    </option>
+                  ))}
+                </select>
+
+                <button type="submit" className="btn btn-primary hero-search-btn">
+                  Find Parking <ArrowRight size={15} />
+                </button>
+              </div>
+            </form>
+
+            {/* Quick City Shortcuts */}
+            <div className="hero-quick-chips">
+              <span className="hero-quick-label">Popular:</span>
+              {APP_CONFIG.DEFAULT_CITY_PRESETS.slice(1).map((city) => (
+                <Link
+                  key={city.key}
+                  to={`${ROUTES.EXPLORE}?city=${city.key}`}
+                  className="hero-quick-chip">
+                  <MapPin size={11} /> {city.label}
+                </Link>
+              ))}
+              <Link to={ROUTES.HOSTS} className="hero-host-link">
+                {SITE_COPY.HERO.SECONDARY_CTA} →
               </Link>
             </div>
           </div>
@@ -301,6 +404,30 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* Verified Safety & Trust Strip */}
+      <section className="section-tight" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <Reveal>
+            <div className="trust-strip">
+              {SITE_COPY.SAFETY_PILLARS.map((pillar) => {
+                const Icon = SAFETY_ICONS[pillar.id as keyof typeof SAFETY_ICONS];
+                return (
+                  <div key={pillar.id} className="trust-pillar">
+                    <div className="trust-pillar-icon">
+                      <Icon size={18} />
+                    </div>
+                    <div>
+                      <h3 className="trust-pillar-title">{pillar.title}</h3>
+                      <p className="trust-pillar-desc">{pillar.desc}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* Enterprise / RWA & B2B */}
       <section className="section">
         <div className="container">
@@ -327,6 +454,181 @@ export function HomePage() {
               </Link>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Neighborhood Coverage */}
+      <section className="section-tight" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <SectionHeader
+            eyebrow="Neighborhood Coverage"
+            title="Live hubs & expanding cities"
+            description="Jump straight into verified spots near active hubs, or register early for upcoming neighborhoods."
+            actions={
+              <Link to={`${ROUTES.EXPLORE}?view=map`} className="btn btn-secondary btn-sm">
+                Open Live Map <ArrowRight size={14} />
+              </Link>
+            }
+          />
+          <div className="neighborhood-grid">
+            {SITE_COPY.NEIGHBORHOODS.map((hub, idx) => (
+              <Reveal key={hub.name} delay={idx * 60}>
+                <Link
+                  to={
+                    hub.status === 'LIVE'
+                      ? `${ROUTES.EXPLORE}?q=${encodeURIComponent(hub.query)}&view=map`
+                      : ROUTES.CONTACT
+                  }
+                  className="card neighborhood-card">
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: 15 }}>
+                      <MapPin size={15} color="var(--ps-success)" /> {hub.name}
+                    </span>
+                    <span className={`badge ${hub.status === 'LIVE' ? 'badge-success' : 'badge-neutral'}`}>
+                      {hub.status === 'LIVE' ? 'Live Now' : 'Coming Soon'}
+                    </span>
+                  </div>
+                  <div style={{ fontSize: 13, color: 'var(--ps-ink-secondary)', marginTop: 4 }}>
+                    {hub.area}
+                  </div>
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      marginTop: 12,
+                      paddingTop: 10,
+                      borderTop: '1px solid var(--ps-border)',
+                      fontSize: 12,
+                      color: 'var(--ps-ink-muted)',
+                    }}>
+                    <span>{hub.tag}</span>
+                    <ArrowRight size={14} color="var(--ps-success)" />
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Monthly Pass Savings Calculator */}
+      <section className="section-tight" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <Reveal>
+            <div className="card savings-calc-card">
+              <div className="savings-calc-left">
+                <span className="eyebrow" style={{ alignSelf: 'flex-start' }}>
+                  Monthly Pass Savings
+                </span>
+                <h2
+                  style={{
+                    margin: 0,
+                    fontSize: 'clamp(22px, 2.6vw, 28px)',
+                    fontWeight: 800,
+                    letterSpacing: '-0.025em',
+                  }}>
+                  Compare daily office parking vs ParkShare
+                </h2>
+                <p style={{ margin: 0, fontSize: 13.5, color: 'var(--ps-ink-secondary)', lineHeight: 1.6 }}>
+                  Slide to match your commute and see how much you can save every month with a reserved
+                  residential bay.
+                </p>
+
+                <div className="savings-slider-group">
+                  <div className="savings-slider-head">
+                    <span>Commute days / month</span>
+                    <strong className="mono">{workDays} days</strong>
+                  </div>
+                  <input
+                    type="range"
+                    min={10}
+                    max={30}
+                    value={workDays}
+                    onChange={(e) => setWorkDays(Number(e.target.value))}
+                    className="savings-range"
+                  />
+                </div>
+
+                <div className="savings-slider-group">
+                  <div className="savings-slider-head">
+                    <span>Current daily commercial rate</span>
+                    <strong className="mono">{formatINR(dailyCommercialRate)}/day</strong>
+                  </div>
+                  <input
+                    type="range"
+                    min={80}
+                    max={450}
+                    step={10}
+                    value={dailyCommercialRate}
+                    onChange={(e) => setDailyCommercialRate(Number(e.target.value))}
+                    className="savings-range"
+                  />
+                </div>
+
+                <div className="savings-slider-group">
+                  <div className="savings-slider-head">
+                    <span>ParkShare monthly pass</span>
+                    <strong className="mono">{formatINR(parkshareMonthlyRate)}/mo</strong>
+                  </div>
+                  <input
+                    type="range"
+                    min={1500}
+                    max={6000}
+                    step={100}
+                    value={parkshareMonthlyRate}
+                    onChange={(e) => setParkshareMonthlyRate(Number(e.target.value))}
+                    className="savings-range"
+                  />
+                </div>
+              </div>
+
+              <div className="savings-calc-right">
+                <div className="savings-compare-grid">
+                  <div className="savings-compare-box">
+                    <span className="savings-compare-label">Commercial Lot</span>
+                    <div className="mono savings-compare-val">{formatINR(commercialMonthly)}</div>
+                    <span className="savings-compare-sub">per month (open &amp; unreserved)</span>
+                  </div>
+                  <div className="savings-compare-box highlight">
+                    <span className="savings-compare-label" style={{ color: '#4ade80' }}>
+                      ParkShare Pass
+                    </span>
+                    <div className="mono savings-compare-val" style={{ color: '#fff' }}>
+                      {formatINR(parkshareMonthlyRate)}
+                    </div>
+                    <span className="savings-compare-sub" style={{ color: 'var(--ps-rail-muted)' }}>
+                      per month (dedicated bay)
+                    </span>
+                  </div>
+                </div>
+
+                <div className="savings-summary-box">
+                  <div>
+                    <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--ps-success)' }}>
+                      ESTIMATED SAVINGS
+                    </div>
+                    <div className="mono" style={{ fontSize: 30, fontWeight: 800, color: 'var(--ps-ink)', marginTop: 2 }}>
+                      {formatINR(monthlySavings)}
+                      <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--ps-ink-muted)' }}>/mo</span>
+                    </div>
+                    <div style={{ fontSize: 12.5, color: 'var(--ps-ink-secondary)', marginTop: 2 }}>
+                      That&apos;s <strong className="mono">{formatINR(annualSavings)}</strong> saved every year
+                    </div>
+                  </div>
+                  {savingsPercent > 0 ? (
+                    <span className="badge badge-success mono" style={{ fontSize: 13, padding: '6px 12px' }}>
+                      Save {savingsPercent}%
+                    </span>
+                  ) : null}
+                </div>
+
+                <Link to={ROUTES.EXPLORE} className="btn btn-primary" style={{ alignSelf: 'flex-start' }}>
+                  Browse Monthly Spots <ArrowRight size={15} />
+                </Link>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 

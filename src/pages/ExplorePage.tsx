@@ -1,7 +1,8 @@
-import { MapPin, Search, ShieldCheck, X, Zap } from 'lucide-react';
+import { LayoutGrid, Map as MapIcon, MapPin, Search, ShieldCheck, X, Zap } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { SectionHeader, SpotCard } from '@/components/ui';
+import { SpotMapView } from '@/components/ui/SpotMapView';
 import { APP_CONFIG, SPOT_TYPE_FILTERS, VEHICLE_SIZE_FILTERS } from '@/constants';
 import { usePublicConfig, usePublicSpots } from '@/hooks';
 import type { PublicSpot, SpotType, VehicleSize } from '@/types';
@@ -13,13 +14,24 @@ export function ExplorePage() {
   const initialPreset =
     APP_CONFIG.DEFAULT_CITY_PRESETS.find((c) => c.key === initialCityKey) ??
     APP_CONFIG.DEFAULT_CITY_PRESETS[0];
+  const initialQ = searchParams.get('q') ?? initialPreset.q;
+  const rawType = (searchParams.get('type') || 'ALL').toUpperCase();
+  const initialType = (SPOT_TYPE_FILTERS as readonly string[]).includes(rawType) ? rawType : 'ALL';
+  const rawVehicle = (searchParams.get('vehicleSize') || 'ALL').toUpperCase();
+  const initialVehicle = (VEHICLE_SIZE_FILTERS as readonly string[]).includes(rawVehicle)
+    ? rawVehicle
+    : 'ALL';
+  const initialEv = searchParams.get('ev') === 'true';
 
   const [cityKey, setCityKey] = useState<string>(initialPreset.key);
-  const [keyword, setKeyword] = useState<string>(initialPreset.q);
-  const [debouncedQ, setDebouncedQ] = useState<string>(initialPreset.q);
-  const [spotType, setSpotType] = useState<string>('ALL');
-  const [vehicleSize, setVehicleSize] = useState<string>('ALL');
-  const [evOnly, setEvOnly] = useState(false);
+  const [keyword, setKeyword] = useState<string>(initialQ);
+  const [debouncedQ, setDebouncedQ] = useState<string>(initialQ);
+  const [spotType, setSpotType] = useState<string>(initialType);
+  const [vehicleSize, setVehicleSize] = useState<string>(initialVehicle);
+  const [evOnly, setEvOnly] = useState(initialEv);
+  const [viewMode, setViewMode] = useState<'LIST' | 'MAP'>(
+    searchParams.get('view') === 'map' ? 'MAP' : 'LIST'
+  );
   const [selectedSpot, setSelectedSpot] = useState<PublicSpot | null>(null);
   const [lightboxUrl, setLightboxUrl] = useState<string | null>(null);
   const [calcPlan, setCalcPlan] = useState<'HOURLY' | 'DAILY' | 'MONTHLY'>('HOURLY');
@@ -175,12 +187,30 @@ export function ExplorePage() {
               ))}
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
               {activeFilterCount > 0 ? (
                 <button type="button" className="btn btn-secondary btn-sm" onClick={handleClearFilters}>
                   Clear filters ({activeFilterCount})
                 </button>
               ) : null}
+
+              <div className="tabs" role="group" aria-label="View mode">
+                <button
+                  type="button"
+                  className={`tab-btn${viewMode === 'LIST' ? ' active' : ''}`}
+                  onClick={() => setViewMode('LIST')}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                  <LayoutGrid size={13} /> List
+                </button>
+                <button
+                  type="button"
+                  className={`tab-btn${viewMode === 'MAP' ? ' active' : ''}`}
+                  onClick={() => setViewMode('MAP')}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                  <MapIcon size={13} /> Map
+                </button>
+              </div>
+
               <span className="mono" style={{ fontSize: 12, color: 'var(--ps-ink-muted)' }}>
                 {spots.length} {spots.length === 1 ? 'spot' : 'spots'} found
               </span>
@@ -218,6 +248,16 @@ export function ExplorePage() {
               Try clearing filters or selecting All Cities / Mohali / Bhusawal.
             </p>
           </div>
+        ) : viewMode === 'MAP' ? (
+          <SpotMapView
+            spots={spots}
+            fallbackCenter={{ lat: activePreset.lat, lng: activePreset.lng }}
+            onSelectSpot={(spot) => {
+              setSelectedSpot(spot);
+              setCalcPlan(spot.pricing?.hourly ? 'HOURLY' : spot.pricing?.daily ? 'DAILY' : 'MONTHLY');
+              setCalcUnits(spot.pricing?.hourly ? 2 : 1);
+            }}
+          />
         ) : (
           <div className="grid-3">
             {spots.map((spot) => (

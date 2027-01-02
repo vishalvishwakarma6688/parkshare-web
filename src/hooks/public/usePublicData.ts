@@ -44,3 +44,11 @@ export const usePublicPolicies = () =>
     queryFn: () => publicApi.getPolicies(),
     retry: 0,
   });
+
+export const useActiveCoupons = () =>
+  useQuery({
+    queryKey: QUERY_KEYS.COUPONS.ACTIVE,
+    queryFn: () => publicApi.getActiveCoupons(),
+    retry: 0,
+    staleTime: 2 * 60 * 1000,
+  });

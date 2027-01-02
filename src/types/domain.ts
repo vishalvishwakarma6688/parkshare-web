@@ -65,3 +65,17 @@ export interface HealthStatus {
   database: string;
   uptimeSeconds: number;
 }
+
+export interface PublicCoupon {
+  id: string;
+  code: string;
+  title: string;
+  description?: string | null;
+  discountType: 'FLAT' | 'PERCENT';
+  discountValue: number;
+  maxDiscount?: number | null;
+  minOrderAmount: number;
+  applicableTo: 'ALL' | 'HOURLY' | 'DAILY' | 'MONTHLY';
+  firstBookingOnly: boolean;
+  validTo?: string | null;
+}
