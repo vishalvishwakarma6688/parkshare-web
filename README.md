@@ -2,6 +2,12 @@
 
 Public product showcase and live parking explorer for **ParkShare**, built with React 19, Vite, TypeScript, TanStack Query, Zustand, and Axios. Mirrors the exact architecture and **Urban Slate & Forest Spruce** design system of `../admin-web`.
 
+## Live Deployments
+
+- **Public Web App:** https://parkshare-application.vercel.app/
+- **Admin Console:** https://parkshare-admin-web.vercel.app/login
+- **Backend API Health:** https://parkshare-backend-emd8.onrender.com/api/v1/health
+
 ## Architecture
 
 - `src/constants/` — Design tokens (`theme.ts`), API endpoints (`apiEndpoints.ts`), query keys (`queryKeys.ts`), app config/routes (`app.ts`), and centralized marketing copy (`content.ts`)
