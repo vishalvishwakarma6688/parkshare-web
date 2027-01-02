@@ -12,10 +12,10 @@ export function SiteShell() {
   }, [pathname]);
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div className="site-shell">
       <PromoBanner />
       <Navbar />
-      <main style={{ flex: 1 }}>
+      <main>
         <Outlet />
       </main>
       <Footer />

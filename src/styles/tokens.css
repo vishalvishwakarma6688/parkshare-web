@@ -89,15 +89,42 @@
 }
 
 html,
-body,
-#root {
+body {
   margin: 0;
   padding: 0;
   min-height: 100%;
+  max-width: 100%;
+  overflow-x: clip;
   background: var(--ps-canvas);
   color: var(--ps-ink);
   font-family: var(--ps-font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+#root,
+.site-shell {
+  min-height: 100%;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.site-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-shell > main {
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.site-shell section {
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 a {
@@ -117,9 +144,17 @@ select {
 }
 
 .container {
+  width: 100%;
   max-width: var(--ps-max-w);
+  min-width: 0;
   margin: 0 auto;
   padding: 0 24px;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 16px;
+  }
 }
 
 /* Navbar */
@@ -252,12 +287,16 @@ select {
     border-right: 1px solid var(--ps-rail-border);
     z-index: 50;
     transform: translateX(-100%);
-    transition: transform 0.22s ease;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.22s ease, visibility 0.22s ease;
     box-shadow: none;
   }
 
   .web-sidebar.open {
     transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
     box-shadow: 12px 0 40px rgba(0, 0, 0, 0.35);
   }
 
@@ -824,7 +863,9 @@ select {
   flex-wrap: wrap;
   gap: 8px;
   flex: 1;
+  min-width: 0;
   justify-content: center;
+  text-align: center;
 }
 
 .promo-code-btn {
@@ -890,6 +931,7 @@ select {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-width: 0;
 }
 
 .savings-slider-group {
@@ -978,8 +1020,79 @@ select {
 }
 
 @media (max-width: 520px) {
+  .savings-calc-card {
+    padding: 18px;
+    gap: 20px;
+  }
+
   .savings-compare-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile App Highlights, Rewards Strip & Final CTA */
+.app-highlight-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  align-items: center;
+  padding: 32px;
+}
+
+.app-highlight-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  min-width: 0;
+}
+
+.rewards-grid {
+  margin-bottom: 40px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.final-cta-card {
+  background: var(--ps-rail);
+  color: #fff;
+  border-color: var(--ps-rail-border);
+  padding: 38px 36px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+@media (max-width: 860px) {
+  .app-highlight-grid {
+    grid-template-columns: 1fr;
+    padding: 22px;
+    gap: 20px;
+  }
+
+  .rewards-grid {
+    grid-template-columns: 1fr;
+    margin-bottom: 28px;
+  }
+}
+
+@media (max-width: 520px) {
+  .app-highlight-grid {
+    padding: 18px;
+  }
+
+  .app-highlight-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .final-cta-card {
+    padding: 24px 20px;
+  }
+
+  .card-pad {
+    padding: 18px;
   }
 }
 
@@ -1018,6 +1131,7 @@ select {
   background: var(--ps-surface);
   border: 1px solid var(--ps-border);
   border-radius: var(--ps-radius-lg);
+  min-width: 0;
 }
 
 .card-pad {
@@ -1029,6 +1143,23 @@ select {
   grid-template-columns: 1.08fr 0.92fr;
   gap: 44px;
   align-items: center;
+}
+
+.hero-grid > *,
+.grid-2 > *,
+.grid-3 > *,
+.grid-4 > *,
+.stats-strip > *,
+.trust-strip > *,
+.neighborhood-grid > *,
+.savings-calc-card > *,
+.spot-map-layout > *,
+.footer-grid > *,
+.app-highlight-grid > *,
+.rewards-grid > *,
+.nav-inner > *,
+.promo-banner-inner > * {
+  min-width: 0;
 }
 
 .hero-title {
@@ -1089,7 +1220,8 @@ select {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 8px 12px;
   color: #fff;
 }
 
@@ -1184,9 +1316,17 @@ select {
   display: inline-flex;
   gap: 4px;
   padding: 3px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
   border-radius: var(--ps-radius-md);
   background: var(--ps-surface-muted);
   border: 1px solid var(--ps-border);
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .tab-btn {
@@ -1197,6 +1337,8 @@ select {
   color: var(--ps-ink-secondary);
   font-size: 13px;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
 }
 
@@ -1349,6 +1491,14 @@ select {
 }
 
 @media (max-width: 560px) {
+  .modal-backdrop {
+    padding: 12px;
+  }
+
+  .modal-card {
+    padding: 18px;
+  }
+
   .modal-price-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

@@ -635,15 +635,7 @@ export function HomePage() {
       {/* Mobile App Highlights */}
       <section className="section-tight" style={{ paddingTop: 0 }}>
         <div className="container">
-          <div
-            className="card card-pad"
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-              gap: 28,
-              alignItems: 'center',
-              padding: 32,
-            }}>
+          <div className="card app-highlight-grid">
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               <span className="eyebrow" style={{ alignSelf: 'flex-start' }}>
                 <Smartphone size={12} /> Mobile App
@@ -665,7 +657,7 @@ export function HomePage() {
               </div>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+            <div className="app-highlight-stats">
               <div
                 style={{
                   background: 'var(--ps-rail)',
@@ -716,14 +708,7 @@ export function HomePage() {
       <section className="section-tight" style={{ paddingTop: 0 }}>
         <div className="container">
           <Reveal>
-            <div
-              className="card card-pad"
-              style={{
-                marginBottom: 40,
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-                gap: 18,
-              }}>
+            <div className="card card-pad rewards-grid">
               <div>
                 <span className="badge badge-success">Promo Coupons</span>
                 <h3 style={{ margin: '10px 0 4px', fontSize: 16, fontWeight: 700 }}>Save on every stay</h3>
@@ -820,19 +805,7 @@ export function HomePage() {
       <section className="section" style={{ paddingTop: 24 }}>
         <div className="container">
           <Reveal>
-            <div
-              className="card card-pad"
-              style={{
-                background: 'var(--ps-rail)',
-                color: '#fff',
-                borderColor: 'var(--ps-rail-border)',
-                padding: '38px 36px',
-                display: 'flex',
-                flexWrap: 'wrap',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: 20,
-              }}>
+            <div className="card final-cta-card">
               <div>
                 <h2 style={{ margin: 0, fontSize: 26, fontWeight: 800, letterSpacing: '-0.02em' }}>
                   Ready to park smarter?
